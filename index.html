@@ -91,7 +91,7 @@ body:before{
   100%{transform:translate(35px,-25px) scale(1.15)}
 }
 
-button,input{font:inherit}
+button,input,select,textarea{font:inherit}
 button{
   cursor:pointer;color:white;border:1px solid #58618d;
   background:linear-gradient(135deg,#252d51,#151a32);
@@ -165,8 +165,10 @@ h2{font:800 24px Orbitron;letter-spacing:2px;margin:0 0 18px;text-align:center}
 .muted{color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:8px;margin:18px 0}
 .field label{color:#bfc8f0;font-weight:700;letter-spacing:1px}
-.field input{background:#080c1b;border:1px solid #394267;border-radius:10px;padding:14px;color:white;outline:none;transition:.2s}
-.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55f5ff24}
+.field input,.field textarea,.field select{
+  background:#080c1b;border:1px solid #394267;border-radius:10px;padding:12px 14px;color:white;outline:none;transition:.2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55f5ff24}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .back{align-self:flex-start;margin-bottom:14px}
 .status{font-size:13px;color:#9ba3c7;text-align:center;margin-top:12px}
@@ -307,19 +309,48 @@ h2{font:800 24px Orbitron;letter-spacing:2px;margin:0 0 18px;text-align:center}
   animation:shine 3s linear infinite;
 }
 
-/* KART SEÇME MODALI */
+/* 5 SANİYELİK YAPAY ZEKÂ DÜŞÜNME EKRANI */
+.ai-tie-overlay{
+  position:fixed;inset:0;background:#050712ee;backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;z-index:110;padding:20px;
+}
+.ai-tie-overlay.open{display:flex;animation:screenPop .28s ease}
+.ai-tie-card{
+  width:min(560px,100%);
+  background:linear-gradient(155deg,#182042,#0c1024);
+  border:2px solid var(--cyan);border-radius:24px;padding:30px 24px;
+  text-align:center;box-shadow:0 0 60px #55f5ff38;
+}
+.ai-brain-icon{
+  font-size:64px;display:inline-block;
+  animation:aiThinkPulse .65s ease-in-out infinite alternate;
+}
+@keyframes aiThinkPulse{
+  0%{transform:scale(1) rotate(-8deg);filter:drop-shadow(0 0 12px #55f5ff)}
+  100%{transform:scale(1.18) rotate(8deg);filter:drop-shadow(0 0 28px #ff4fd8)}
+}
+.ai-countdown-num{
+  font:900 54px Orbitron;color:var(--gold);
+  text-shadow:0 0 25px #ffd66b88;margin:10px 0;
+}
+.ai-candidate-badge{
+  display:inline-block;margin:6px;padding:8px 16px;border-radius:30px;
+  background:#111936;border:1px solid var(--pink);color:#fff;font:800 15px Orbitron;
+}
+
+/* MODALLAR */
 .modal-backdrop{
   position:fixed;inset:0;background:#040611dd;backdrop-filter:blur(10px);
   display:none;align-items:center;justify-content:center;z-index:50;padding:18px;
 }
 .modal-backdrop.open{display:flex;animation:screenPop .25s ease}
 .modal-box{
-  width:min(940px,100%);max-height:88vh;overflow-y:auto;
+  width:min(980px,100%);max-height:90vh;overflow-y:auto;
   background:linear-gradient(150deg,#151b36,#0b0f20);
   border:1px solid #495694;border-radius:22px;padding:24px;
   box-shadow:0 25px 90px #000d;
 }
-.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 
 .notice{
   padding:12px 16px;background:#12243a;border:1px solid #275c75;
@@ -448,7 +479,7 @@ h2{font:800 24px Orbitron;letter-spacing:2px;margin:0 0 18px;text-align:center}
 .toast{
   position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;
   background:#19213b;border:1px solid #55f5ff;padding:13px 22px;border-radius:12px;
-  z-index:100;transition:.3s;box-shadow:0 8px 30px #0008;text-align:center;max-width:90vw;font-weight:700;
+  z-index:120;transition:.3s;box-shadow:0 8px 30px #0008;text-align:center;max-width:90vw;font-weight:700;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:85;animation:fall 2.8s linear forwards;pointer-events:none}
@@ -485,7 +516,7 @@ footer{text-align:center;color:#626b91;font-size:12px;padding:15px 0 22px}
   <div class="subtitle">KART TOPLA • ARENAYA AT • KAZAN</div>
   <div class="panel">
    <h2>ARENA'YA HOŞ GELDİN</h2>
-   <p class="muted" style="text-align:center">Savaş alanında kullanacağın ismi belirle. Başlangıç hediyesi: 100 Aura Parası + Ücretsiz Kartlar!</p>
+   <p class="muted" style="text-align:center">Savaş alanında kullanacağın ismi belirle. Başlangıç hediyesi: 100 Aura Parası + 5 Ücretsiz Başlangıç Kartı!</p>
    <div class="field"><label>OYUNCU İSMİN</label><input id="firstName" maxlength="18" placeholder="İsmini buraya yaz..." autocomplete="off"></div>
    <div class="row"><button class="primary" id="enterBtn">ARENA'YA GİR ✦</button></div>
   </div>
@@ -500,14 +531,14 @@ footer{text-align:center;color:#626b91;font-size:12px;padding:15px 0 22px}
    <button class="pink" id="boxesBtn">🎁 KUTU AÇ</button>
    <button id="settingsBtn">⚙ AYARLAR</button>
   </div>
-  <p class="status">Toplam 5 tur boyunca kart at • Kazanan son 2 kartının toplamı kadar Aura Parası kazanır, kaybeden -10 kaybeder!</p>
+  <p class="status">Toplam 5 tur boyunca kart at • Kazanan en az 100 Aura (veya son 2 kartının toplamı kadar) kazanır, kaybeden -10 kaybeder!</p>
  </section>
 
  <section id="market" class="screen">
   <button class="back" data-go="home">← ANA MENÜ</button>
   <div class="panel">
    <h2>🛒 AURA KART MARKETİ</h2>
-   <p class="muted" style="text-align:center">Aura Parası ile güçlü kartlar satın al. Özel kartların maç içi puanları config'te tanımlıdır!</p>
+   <p class="muted" style="text-align:center">Aura Parası ile güçlü kartlar satın al. Özel kartların maç içi puanları tanımlıdır!</p>
    <div class="market-grid" id="marketGrid"></div>
   </div>
  </section>
@@ -668,31 +699,30 @@ footer{text-align:center;color:#626b91;font-size:12px;padding:15px 0 22px}
  </div>
 </div>
 
+<!-- EŞİT PUANDA 5 SANİYELİK YAPAY ZEKÂ DÜŞÜNME EKRANI -->
+<div class="ai-tie-overlay" id="aiTieModal">
+ <div class="ai-tie-card">
+  <div class="ai-brain-icon">🤖</div>
+  <h2 style="margin-top:12px;color:var(--cyan)">PUANLAR EŞİT! YAPAY ZEKÂ DÜŞÜNÜYOR...</h2>
+  <p class="muted" id="aiTieDesc">Eşit puandaki oyuncular arasından kazanan rastgele seçiliyor.</p>
+  <div id="aiTieCandidates"></div>
+  <div class="ai-countdown-num" id="aiTieCountdown">5</div>
+  <div class="status" id="aiTieScanText" style="color:var(--pink);font-weight:800">Rastgele olasılıklar hesaplanıyor...</div>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-/* ==========================================================================
-   ⚙️ AURA KART, KUTU & EFEKT CONFIG TABLOSU
-   ========================================================================== */
-const AURA_CONFIG = {
-  // Hangi nadirlikteki kartlar atıldığında 4 saniyelik sallanma, patlama ve altın/elmas efekti çıksın?
+const DEFAULT_AURA_CONFIG = {
   Rareitiy_Effect: ["SABUNLU ÖZEL KART PİZZALI", "Efsane kart🤣🥀"],
-
-  // Efekt süresi (ms) ve kartlar atıldıktan sonra ekranda kalma süresi (ms)
   Effect_Duration_Ms: 4000,
   Cards_Display_Duration_Ms: 6000,
-
-  // Efektli kart atıldığında çalacak ses URL'si
   Rareitiy_Effect_Sound: "https://files.catbox.moe/x1xh7r.mp3",
-
-  // Başlangıç Aura Parası & Toplam Kart Atma Turu & Kaybetme Cezası
   Starting_Aura: 100,
   Total_Rounds: 5,
   Lose_Penalty: 10,
-
-  // Kart Listesi:
-  // Price: market fiyatı / ödül değeri
-  // Match_Score: belirtilirse maçta bu puanı verir; belirtilmezse Price kadar puan verir
+  Min_Win_Reward: 100,
   Cards: [
     {
       id: "mirza_karti",
@@ -713,13 +743,13 @@ const AURA_CONFIG = {
       İmage: "https://files.catbox.moe/s9nrdf.png"
     },
     {
-      id: "havali",
-      İsim: "Şişe çevirip havalı olan çocuk",
-      Price: 450,
-      Match_Score: 300,
-      Rareitiy: "Güzel kart",
-      Rareitiy_Color: "#00FF95",
-      İmage: "https://files.catbox.moe/rchbfc.png"
+      id: "cinar_karti",
+      İsim: "Çınar Kartı",
+      Price: 0,
+      Match_Score: 45,
+      Rareitiy: "Başlangıç Kartı",
+      Rareitiy_Color: "#c77dff",
+      İmage: "https://files.catbox.moe/s9nrdf.png"
     },
     {
       id: "yusuf_karti",
@@ -731,18 +761,46 @@ const AURA_CONFIG = {
       İmage: "https://files.catbox.moe/s9nrdf.png"
     },
     {
+      id: "ertu_karti",
+      İsim: "Meymun Kartı",
+      Price: 0,
+      Match_Score: 35,
+      Rareitiy: "Başlangıç Kartı",
+      Rareitiy_Color: "#4cffb0",
+      İmage: "https://files.catbox.moe/s9nrdf.png"
+    },
+    {
+      id: "havali",
+      İsim: "Şişe çevirip havalı olan çocuk",
+      Price: 400,
+      Match_Score: 150,
+      Rareitiy: "Güzel kart",
+      Rareitiy_Color: "#00FF95",
+      İmage: "https://files.catbox.moe/rchbfc.png"
+    },
+    {
       id: "sabunumu_yala",
       İsim: "Sabunumu Yala",
       Price: 31000,
+      Match_Score: 3100,
       Rareitiy: "SABUNLU ÖZEL KART PİZZALI",
       Rareitiy_Color: "yellow",
       İmage: "https://files.catbox.moe/rko750.png"
     },
     {
+      id: "tamam_ayhan",
+      İsim: "Tamam Ayhan",
+      Price: 310,
+      Match_Score: 131,
+      Rareitiy: "Kart",
+      Rareitiy_Color: "#5BE036",
+      İmage: "https://files.catbox.moe/kkebaj.png"
+    },
+    {
       id: "yediren",
       İsim: "Yediren ayı",
-      Price: 670,
-      Match_Score: 500,
+      Price: 700,
+      Match_Score: 367,
       Rareitiy: "Efsane kart🤣🥀",
       Rareitiy_Color: "#ff5e5e",
       İmage: "https://files.catbox.moe/jpno1o.png"
@@ -750,14 +808,13 @@ const AURA_CONFIG = {
     {
       id: "gay",
       İsim: "Gay dansı",
-      Price: 400,
+      Price: 150,
+      Match_Score: 85,
       Rareitiy: "Normal kart işte aq",
       Rareitiy_Color: "#3F364A",
       İmage: "https://files.catbox.moe/hmaatn.png"
     }
   ],
-
-  // Kutu Listesi, İçlerinden Çıkacak Kartlar ve Özel Çıkma Oranları (Drop_Rates)
   Boxes: [
     {
       id: "ezik_kutu",
@@ -798,9 +855,12 @@ const AURA_CONFIG = {
   ]
 };
 
+const AURA_CONFIG = JSON.parse(JSON.stringify(DEFAULT_AURA_CONFIG));
+const BOX_NOTIFIED_KEY = "aura_box_affordable_notified_v1";
+
 function getCardMatchScore(card){
   if(!card) return 0;
-  if(typeof card.Match_Score === "number") return card.Match_Score;
+  if(typeof card.Match_Score === "number" && !Number.isNaN(card.Match_Score)) return card.Match_Score;
   return Number(card.Price || 0);
 }
 
@@ -848,17 +908,30 @@ let auraCoins = localStorage.getItem("aura_coins") !== null
   ? parseInt(localStorage.getItem("aura_coins"), 10)
   : AURA_CONFIG.Starting_Aura;
 
-const freeCardIds = AURA_CONFIG.Cards.filter(c => c.Price === 0).map(c => c.id);
+const freeCardIds = AURA_CONFIG.Cards.filter(c => Number(c.Price) === 0).map(c => c.id);
 let ownedCardIds = JSON.parse(localStorage.getItem("aura_owned_cards") || "null") || [...freeCardIds];
 freeCardIds.forEach(fid => { if(!ownedCardIds.includes(fid)) ownedCardIds.push(fid); });
 
-function saveEconomy(){
+function checkBoxAffordableNotification(){
+  if(!name) return;
+  if(localStorage.getItem(BOX_NOTIFIED_KEY) === "1") return;
+  const affordableBox = AURA_CONFIG.Boxes.find(b => auraCoins >= Number(b.Price || 0));
+  if(affordableBox){
+    localStorage.setItem(BOX_NOTIFIED_KEY, "1");
+    setTimeout(()=>{
+      toast(`🎁 Tebrikler! "${affordableBox.İsim}" (${affordableBox.Price} Aura) açmaya paran yetiyor! Kutu Aç menüsüne göz at!`);
+    }, 500);
+  }
+}
+
+function saveEconomy(notifyBox=true){
   auraCoins = Math.max(0, auraCoins);
   localStorage.setItem("aura_coins", String(auraCoins));
   localStorage.setItem("aura_owned_cards", JSON.stringify(ownedCardIds));
   $("coinChip").textContent = `💎 ${auraCoins} AURA`;
+  if(notifyBox) checkBoxAffordableNotification();
 }
-saveEconomy();
+saveEconomy(false);
 
 let round = 1, submittedThisRound = false, roundWinnerId = null;
 let modeType = "ai1v1";
@@ -881,6 +954,8 @@ rarityEffectAudio.volume = 1.0;
 
 let roundEvalTimer = null;
 let countdownInterval = null;
+let aiTieInterval = null;
+let aiTieTimeout = null;
 let isOpeningBox = false;
 
 // --- SES EFEKTLERİ ---
@@ -925,6 +1000,7 @@ const sfx = {
       rarityEffectAudio.play().catch(()=>{});
     }catch(e){}
   },
+  thinkTick: ()=>tone(740,.05,"square",.035,0),
   startRound: ()=>{tone(440,.08,"triangle",.06,0);tone(587,.08,"triangle",.06,.08);tone(784,.12,"triangle",.07,.16)},
   win: ()=>{tone(523,.1,"triangle",.09,0);tone(659,.1,"triangle",.09,.1);tone(784,.1,"triangle",.09,.2);tone(1046,.22,"triangle",.1,.3)},
   lose: ()=>{tone(320,.14,"sawtooth",.07,0);tone(240,.18,"sawtooth",.07,.12);tone(160,.25,"sawtooth",.08,.24)},
@@ -932,7 +1008,7 @@ const sfx = {
   songDrop: ()=>{tone(220,.14,"sawtooth",.1,0);tone(440,.14,"triangle",.1,.12);tone(880,.25,"triangle",.11,.24)}
 };
 
-// --- GÖRSEL EFEKTLER (4 SANİYE SÜRELİ) ---
+// --- GÖRSEL EFEKTLER ---
 function shakeScreen(mega4s=false){
   const cls = mega4s ? "mega-shake-4s" : "shake";
   document.body.classList.remove("shake","mega-shake-4s");
@@ -991,7 +1067,7 @@ function toast(msg){
   $("toast").textContent = msg;
   $("toast").classList.add("show");
   clearTimeout(toast._t);
-  toast._t = setTimeout(()=>$("toast").classList.remove("show"), 3200);
+  toast._t = setTimeout(()=>$("toast").classList.remove("show"), 3800);
 }
 function saveNameChip(){
   localStorage.setItem("aura_name", name);
@@ -1066,13 +1142,13 @@ function renderMarket(){
   $("marketGrid").innerHTML = AURA_CONFIG.Cards.map(card=>{
     const owned = ownedCardIds.includes(card.id);
     const hasFx = AURA_CONFIG.Rareitiy_Effect.includes(card.Rareitiy);
-    const canBuy = auraCoins >= card.Price;
+    const canBuy = auraCoins >= Number(card.Price || 0);
     const matchPts = getCardMatchScore(card);
     const btnHtml = owned
       ? `<button disabled class="green">✓ SAHİPSİN</button>`
-      : `<button class="${canBuy ? "gold" : ""}" ${canBuy ? "" : "disabled"} data-buy="${card.id}">💎 ${card.Price} SATIN AL</button>`;
+      : `<button class="${canBuy ? "gold" : ""}" ${canBuy ? "" : "disabled"} data-buy="${card.id}">💎 ${Number(card.Price || 0)} SATIN AL</button>`;
 
-    return `<div class="aura-card ${hasFx ? "effect-card" : ""}" style="--rarity-color:${card.Rareitiy_Color}">
+    return `<div class="aura-card ${hasFx ? "effect-card" : ""}" style="--rarity-color:${card.Rareitiy_Color || "#55f5ff"}">
       <span class="rarity-badge">${card.Rareitiy}</span>
       <div class="card-img-wrap"><img src="${card.İmage}" alt="${card.İsim}"></div>
       <div class="card-name">${card.İsim}</div>
@@ -1085,14 +1161,15 @@ function renderMarket(){
     btn.onclick = ()=>{
       const card = AURA_CONFIG.Cards.find(c=>c.id === btn.dataset.buy);
       if(!card || ownedCardIds.includes(card.id)) return;
-      if(auraCoins < card.Price){
+      const price = Number(card.Price || 0);
+      if(auraCoins < price){
         sfx.lose();
         toast("Yetersiz Aura Parası!");
         return;
       }
-      auraCoins -= card.Price;
+      auraCoins -= price;
       ownedCardIds.push(card.id);
-      saveEconomy();
+      saveEconomy(false);
       sfx.buy();
       confetti(35);
       toast(`🎉 "${card.İsim}" satın alındı!`);
@@ -1114,7 +1191,7 @@ function getBoxDropRates(box){
   const ids = box.Possible_Card_Ids || [];
   if(!ids.length) return [];
   if(Array.isArray(box.Drop_Rates) && box.Drop_Rates.length === ids.length){
-    return box.Drop_Rates.map(Number);
+    return box.Drop_Rates.map(n=>Number(n) || 0);
   }
   const even = Math.floor(100 / ids.length);
   const rem = 100 - even * ids.length;
@@ -1136,24 +1213,26 @@ function pickWeightedCard(box, rates){
 }
 
 function renderSelectedBoxPanel(openingAnim=false, dropped=null, extraMsg=""){
-  const box = AURA_CONFIG.Boxes.find(b=>b.id === selectedBoxId);
+  const box = AURA_CONFIG.Boxes.find(b=>b.id === selectedBoxId) || AURA_CONFIG.Boxes[0];
   if(!box){
     $("boxStage").innerHTML = `<div class="muted">Bir kutu seç.</div>`;
     return;
   }
+  selectedBoxId = box.id;
 
   const ids = box.Possible_Card_Ids || [];
   const rates = getBoxDropRates(box);
-  const canAfford = auraCoins >= box.Price;
+  const price = Number(box.Price || 0);
+  const canAfford = auraCoins >= price;
 
   const dropsHtml = ids.map((id, idx)=>{
     const card = AURA_CONFIG.Cards.find(c=>c.id === id);
     if(!card) return "";
-    return `<div class="drop-rate-item" style="border-color:${card.Rareitiy_Color}">
+    return `<div class="drop-rate-item" style="border-color:${card.Rareitiy_Color || "#55f5ff"}">
       <span>${card.İsim}</span>
       <span style="color:var(--gold)">%${rates[idx]}</span>
     </div>`;
-  }).join("");
+  }).join("") || `<div class="muted">Bu kutuda kart tanımlı değil.</div>`;
 
   let statusAreaHtml = "";
   if(openingAnim){
@@ -1162,11 +1241,11 @@ function renderSelectedBoxPanel(openingAnim=false, dropped=null, extraMsg=""){
       <div style="font:800 16px Orbitron;color:var(--gold);margin-top:6px">${box.İsim.toUpperCase()} AÇILIYOR...</div>
     </div>`;
   }else if(dropped){
-    statusAreaHtml = `<div class="pulled-card-banner" style="border-color:${dropped.Rareitiy_Color};margin-bottom:14px">
+    statusAreaHtml = `<div class="pulled-card-banner" style="border-color:${dropped.Rareitiy_Color || "var(--gold)"};margin-bottom:14px">
       <img src="${dropped.İmage}" alt="${dropped.İsim}">
       <div style="text-align:left">
         <div style="font:800 17px Orbitron;color:#fff">${dropped.İsim}</div>
-        <div style="color:${dropped.Rareitiy_Color};font-weight:800">${dropped.Rareitiy} · Maç Puanı: +${getCardMatchScore(dropped)}</div>
+        <div style="color:${dropped.Rareitiy_Color || "var(--gold)"};font-weight:800">${dropped.Rareitiy} · Maç Puanı: +${getCardMatchScore(dropped)}</div>
         <div style="font-size:13px;margin-top:4px">${extraMsg}</div>
       </div>
     </div>`;
@@ -1176,10 +1255,10 @@ function renderSelectedBoxPanel(openingAnim=false, dropped=null, extraMsg=""){
     <div class="box-detail-head">
       <div>
         <div style="font:800 19px Orbitron;color:#fff">📦 ${box.İsim}</div>
-        <div class="muted" style="font-size:13px">Fiyat: 💎 ${box.Price} Aura</div>
+        <div class="muted" style="font-size:13px">Fiyat: 💎 ${price} Aura</div>
       </div>
       <button class="${canAfford ? "pink" : ""}" id="panelOpenBoxBtn" ${(!canAfford || isOpeningBox) ? "disabled" : ""}>
-        🎁 KUTUYU AÇ (${box.Price})
+        🎁 KUTUYU AÇ (${price})
       </button>
     </div>
     <div style="font:700 13px Orbitron;color:var(--cyan);margin-bottom:8px">İÇİNDEKİLER VE ÇIKMA ORANLARI</div>
@@ -1191,15 +1270,15 @@ function renderSelectedBoxPanel(openingAnim=false, dropped=null, extraMsg=""){
   if(openBtn){
     openBtn.onclick = ()=>{
       if(isOpeningBox) return;
-      if(auraCoins < box.Price){
+      if(auraCoins < price){
         sfx.lose();
         toast("Bu kutu için yeterli Aura Paran yok!");
         return;
       }
 
       isOpeningBox = true;
-      auraCoins -= box.Price;
-      saveEconomy();
+      auraCoins -= price;
+      saveEconomy(false);
       renderBoxes();
       renderSelectedBoxPanel(true);
       sfx.boxOpen();
@@ -1211,11 +1290,11 @@ function renderSelectedBoxPanel(openingAnim=false, dropped=null, extraMsg=""){
           ownedCardIds.push(droppedCard.id);
           msg = `<span style="color:var(--green)">✓ YENİ KART ENVANTERE EKLENDİ!</span>`;
         }else{
-          const refund = Math.max(25, Math.round(box.Price * 0.25));
+          const refund = Math.max(25, Math.round(price * 0.25));
           auraCoins += refund;
           msg = `<span style="color:var(--cyan)">Zaten sende vardı! +${refund} Aura Parası telafi verildi.</span>`;
         }
-        saveEconomy();
+        saveEconomy(false);
         confetti(55);
         shakeScreen(false);
         isOpeningBox = false;
@@ -1231,8 +1310,8 @@ function renderBoxes(){
 
   $("boxesGrid").innerHTML = AURA_CONFIG.Boxes.map(box=>{
     const isSel = box.id === selectedBoxId;
-    return `<div class="aura-card effect-card ${isSel ? "selected-box" : ""}" style="--rarity-color:${box.Color};cursor:pointer" data-select-box="${box.id}">
-      <span class="rarity-badge">KUTU · 💎 ${box.Price}</span>
+    return `<div class="aura-card effect-card ${isSel ? "selected-box" : ""}" style="--rarity-color:${box.Color || "#55f5ff"};cursor:pointer" data-select-box="${box.id}">
+      <span class="rarity-badge">KUTU · 💎 ${Number(box.Price || 0)}</span>
       <div class="card-img-wrap"><img src="${box.İmage}" alt="${box.İsim}"></div>
       <div class="card-name">${box.İsim}</div>
       <div class="card-pool">Detay ve oranlar için tıkla</div>
@@ -1270,10 +1349,15 @@ function enterArena(){
   saveNameChip();
   sfx.win();
   show("home");
+  checkBoxAffordableNotification();
 }
 $("enterBtn").onclick = enterArena;
 $("firstName").addEventListener("keydown", e=>{ if(e.key==="Enter") enterArena(); });
-if(name){ saveNameChip(); show("home"); }
+if(name){
+  saveNameChip();
+  show("home");
+  checkBoxAffordableNotification();
+}
 
 $("settingsBtn").onclick = ()=>{ sfx.click(); $("newName").value = name; show("settings"); };
 $("saveName").onclick = ()=>{
@@ -1350,6 +1434,9 @@ function setupLocalPlayers(count){
 function clearTimers(){
   clearTimeout(roundEvalTimer);
   clearInterval(countdownInterval);
+  clearInterval(aiTieInterval);
+  clearTimeout(aiTieTimeout);
+  $("aiTieModal").classList.remove("open");
 }
 
 function resetNetwork(){
@@ -1588,8 +1675,12 @@ function handleClientData(data){
   else if(data.type === "play_song"){
     playSong(data.song, true);
   }
+  else if(data.type === "ai_tie_start"){
+    runFiveSecondAiTieBreaker(data.candidates, null, false);
+  }
   else if(data.type === "match_over"){
-    showChampionScreen(data.winnerName, data.winnerId === myPeerId, data.isTie);
+    clearTimers();
+    showChampionScreen(data.winnerName, data.winnerId === myPeerId, false, true);
   }
   else if(data.type === "quit"){
     toast("Kurucu maçı kapattı.");
@@ -1622,10 +1713,10 @@ function renderArenaSlots(slamPlayerId=null){
     }
     const isSlam = slamPlayerId === p.id;
     const pts = getCardMatchScore(c);
-    return `<div class="arena-slot has-card ${isSlam ? "epic-slam" : ""}" id="slot_${p.id}" style="--slot-color:${c.Rareitiy_Color}">
+    return `<div class="arena-slot has-card ${isSlam ? "epic-slam" : ""}" id="slot_${p.id}" style="--slot-color:${c.Rareitiy_Color || "#55f5ff"}">
       <div class="slot-header">
         <span>${tag}</span>
-        <span class="rarity-badge" style="background:${c.Rareitiy_Color};box-shadow:0 0 10px ${c.Rareitiy_Color}">${c.Rareitiy}</span>
+        <span class="rarity-badge" style="background:${c.Rareitiy_Color || "#55f5ff"};box-shadow:0 0 10px ${c.Rareitiy_Color || "#55f5ff"}">${c.Rareitiy}</span>
       </div>
       <div class="slot-card-view">
         <img src="${c.İmage}" alt="${c.İsim}">
@@ -1709,7 +1800,7 @@ function openCardPicker(){
   if(submittedThisRound) return;
   sfx.click();
   const ownedList = AURA_CONFIG.Cards.filter(c => ownedCardIds.includes(c.id));
-  const allUsed = ownedList.every(c => usedCardIdsInMatch.has(c.id));
+  const allUsed = ownedList.length > 0 && ownedList.every(c => usedCardIdsInMatch.has(c.id));
   if(allUsed){
     usedCardIdsInMatch.clear();
   }
@@ -1718,7 +1809,7 @@ function openCardPicker(){
     const isUsed = usedCardIdsInMatch.has(card.id);
     const hasFx = AURA_CONFIG.Rareitiy_Effect.includes(card.Rareitiy);
     const pts = getCardMatchScore(card);
-    return `<div class="aura-card ${hasFx ? "effect-card" : ""} ${isUsed ? "used-in-match" : ""}" style="--rarity-color:${card.Rareitiy_Color};cursor:${isUsed ? "not-allowed" : "pointer"}" ${isUsed ? "" : `data-pick="${card.id}"`}>
+    return `<div class="aura-card ${hasFx ? "effect-card" : ""} ${isUsed ? "used-in-match" : ""}" style="--rarity-color:${card.Rareitiy_Color || "#55f5ff"};cursor:${isUsed ? "not-allowed" : "pointer"}" ${isUsed ? "" : `data-pick="${card.id}"`}>
       <span class="rarity-badge">${card.Rareitiy}</span>
       <div class="card-img-wrap"><img src="${card.İmage}" alt="${card.İsim}"></div>
       <div class="card-name">${card.İsim}</div>
@@ -1749,7 +1840,8 @@ $("closePickerBtn").onclick = ()=>{
 function getBotDeck(){
   const requiredIds = ["gay", "yediren", "sabunumu_yala"];
   const baseIds = new Set([...ownedCardIds, ...requiredIds]);
-  return AURA_CONFIG.Cards.filter(c => baseIds.has(c.id));
+  const deck = AURA_CONFIG.Cards.filter(c => baseIds.has(c.id));
+  return deck.length ? deck : AURA_CONFIG.Cards;
 }
 
 function getBotCardWeight(card, otherCount){
@@ -1922,21 +2014,99 @@ function checkAllNextReady(){
   }
 }
 
+// --- 5 SANİYELİK YAPAY ZEKÂ EŞİTLİK KARARI ---
+function runFiveSecondAiTieBreaker(candidates, chosenWinner, canBroadcastWinner){
+  clearInterval(aiTieInterval);
+  clearTimeout(aiTieTimeout);
+
+  const pool = Array.isArray(candidates) && candidates.length > 0
+    ? candidates
+    : players.map(p=>({ id:p.id, name:p.name, score:p.score }));
+
+  const phrases = [
+    "Yapay zekâ eşit puanları tartıyor...",
+    "Kart gücü ve şans katsayısı taranıyor...",
+    "Rastgele kazanan adayı seçiliyor...",
+    "Nöral ağlar son kararı veriyor..."
+  ];
+
+  $("aiTieCandidates").innerHTML = pool.map(c=>`<span class="ai-candidate-badge" data-cand="${c.id}">⚔ ${c.name} (${c.score}p)</span>`).join("");
+  let secLeft = 5;
+  let tickCount = 0;
+  $("aiTieCountdown").textContent = String(secLeft);
+  $("aiTieScanText").textContent = phrases[0];
+  $("aiTieModal").classList.add("open");
+
+  const badges = Array.from($("aiTieCandidates").querySelectorAll("[data-cand]"));
+
+  aiTieInterval = setInterval(()=>{
+    tickCount++;
+    sfx.thinkTick();
+    $("aiTieScanText").textContent = phrases[tickCount % phrases.length];
+
+    if(badges.length > 0){
+      const activeIdx = tickCount % badges.length;
+      badges.forEach((b, i)=>{
+        b.style.outline = i === activeIdx ? "3px solid var(--gold)" : "none";
+        b.style.transform = i === activeIdx ? "scale(1.08)" : "scale(1)";
+      });
+    }
+
+    if(tickCount % 4 === 0){
+      secLeft = Math.max(1, secLeft - 1);
+      $("aiTieCountdown").textContent = String(secLeft);
+    }
+  }, 250);
+
+  aiTieTimeout = setTimeout(()=>{
+    clearInterval(aiTieInterval);
+    $("aiTieModal").classList.remove("open");
+
+    const winner = chosenWinner || pool[Math.floor(Math.random() * pool.length)];
+    if(canBroadcastWinner && isHost && modeType.startsWith("online")){
+      hostConns.forEach(x=>{
+        if(x.conn.open){
+          x.conn.send({ type:"match_over", winnerName:winner.name, winnerId:winner.id, isTie:false });
+        }
+      });
+    }
+
+    const myId = isHost ? "host" : (modeType.startsWith("online") ? myPeerId : "me");
+    showChampionScreen(winner.name, winner.id === myId, false, true);
+  }, 5000);
+}
+
 function proceedAfterRoundAsHost(){
   if(round >= AURA_CONFIG.Total_Rounds){
     const sorted = [...players].sort((a,b)=>b.score - a.score);
-    const champ = sorted[0];
-    const isTie = sorted.length > 1 && sorted[0].score === sorted[1].score;
+    const topScore = sorted[0].score;
+    const tiedWinners = sorted.filter(p => p.score === topScore);
 
+    if(tiedWinners.length > 1){
+      const pickedWinner = tiedWinners[Math.floor(Math.random() * tiedWinners.length)];
+      const candidatePayload = tiedWinners.map(p=>({ id:p.id, name:p.name, score:p.score }));
+
+      if(isHost && modeType.startsWith("online")){
+        hostConns.forEach(x=>{
+          if(x.conn.open){
+            x.conn.send({ type:"ai_tie_start", candidates:candidatePayload });
+          }
+        });
+      }
+      runFiveSecondAiTieBreaker(candidatePayload, pickedWinner, true);
+      return;
+    }
+
+    const champ = sorted[0];
     if(isHost && modeType.startsWith("online")){
       hostConns.forEach(x=>{
         if(x.conn.open){
-          x.conn.send({ type:"match_over", winnerName:champ.name, winnerId:champ.id, isTie });
+          x.conn.send({ type:"match_over", winnerName:champ.name, winnerId:champ.id, isTie:false });
         }
       });
     }
     const myId = isHost ? "host" : (modeType.startsWith("online") ? myPeerId : "me");
-    showChampionScreen(champ.name, champ.id === myId, isTie);
+    showChampionScreen(champ.name, champ.id === myId, false, false);
     return;
   }
 
@@ -1952,13 +2122,15 @@ function proceedAfterRoundAsHost(){
   show("game");
 }
 
-function calcLastTwoCardsReward(){
+function calcMatchWinReward(){
   const lastTwo = myPlayedCardsHistory.slice(-2);
-  const sum = lastTwo.reduce((acc, card) => acc + Number(card?.Price || 0), 0);
-  return { sum, lastTwo };
+  const cardsSum = lastTwo.reduce((acc, card) => acc + Number(card?.Price || 0), 0);
+  const minReward = Number(AURA_CONFIG.Min_Win_Reward ?? 100);
+  const totalReward = Math.max(cardsSum, minReward);
+  return { totalReward, cardsSum, minReward, lastTwo };
 }
 
-function showChampionScreen(winnerName, iWonMatch, isTie=false){
+function showChampionScreen(winnerName, iWonMatch, isTie=false, decidedByAi=false){
   const mePlayer = players.find(p=>p.isMe);
   const myTotalScore = mePlayer ? mePlayer.score : 0;
 
@@ -1970,27 +2142,35 @@ function showChampionScreen(winnerName, iWonMatch, isTie=false){
     sfx.win();
   }else if(iWonMatch){
     $("championText").textContent = name.toUpperCase() + " ŞAMPİYON!";
-    $("championMsg").textContent = `5 kart sonunda ${myTotalScore} puanla arenayı fethettin! 🏆`;
+    $("championMsg").textContent = decidedByAi
+      ? `Eşit puan sonunda yapay zekâ seni (${myTotalScore} Puan) kazanan seçti! 🤖🏆`
+      : `5 kart sonunda ${myTotalScore} puanla arenayı fethettin! 🏆`;
 
-    const { sum, lastTwo } = calcLastTwoCardsReward();
-    auraCoins += sum;
-    saveEconomy();
+    const { totalReward, cardsSum, minReward, lastTwo } = calcMatchWinReward();
+    auraCoins += totalReward;
+    saveEconomy(true);
 
     const detail = lastTwo.map(c=>`${c.İsim} (${c.Price})`).join(" + ");
     $("championRewardMsg").style.color = "var(--gold)";
-    $("championRewardMsg").textContent = `Zafer Ödülü (Son 2 Kart: ${detail || "0"}) = +${sum} Aura Parası!`;
+    if(cardsSum >= minReward){
+      $("championRewardMsg").textContent = `Zafer Ödülü (Son 2 Kart: ${detail || "0"}) = +${totalReward} Aura Parası!`;
+    }else{
+      $("championRewardMsg").textContent = `Zafer Ödülü (Taban Ödül Garantisi) = +${totalReward} Aura Parası!`;
+    }
     sfx.win();
     confetti(120);
     shakeScreen(false);
   }else{
     $("championText").textContent = winnerName.toUpperCase() + " KAZANDI!";
-    $("championMsg").textContent = `5 kart sonunda en yüksek puanı ${winnerName} topladı! (Senin Puanın: ${myTotalScore})`;
+    $("championMsg").textContent = decidedByAi
+      ? `Eşit puan sonunda yapay zekâ kazananı ${winnerName} olarak seçti! (Senin Puanın: ${myTotalScore})`
+      : `5 kart sonunda en yüksek puanı ${winnerName} topladı! (Senin Puanın: ${myTotalScore})`;
 
     const penalty = AURA_CONFIG.Lose_Penalty;
     const beforeCoins = auraCoins;
     auraCoins = Math.max(0, auraCoins - penalty);
     const lostActual = beforeCoins - auraCoins;
-    saveEconomy();
+    saveEconomy(false);
 
     $("championRewardMsg").style.color = "#ff5e5e";
     $("championRewardMsg").textContent = `Kaybetme Cezası: -${lostActual > 0 ? lostActual : penalty} Aura Parası Gitti!`;
